@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>滑板貼紙工房</title>
+<meta name="description" content="在瀏覽器裡設計自己的滑板貼紙，並用 3D 滑板即時預覽。">
+<style>
+  html, body { margin: 0; height: 100%; overflow: hidden; background: #e9edee; color: #1d2226; font-family: "Noto Sans TC", "Microsoft JhengHei", "PingFang TC", sans-serif; }
+  #app { display: block; width: 100%; height: 100%; outline: none; }
+  #loading { position: fixed; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 18px; padding: 24px; text-align: center; background: #e9edee; }
+  #loading h1 { margin: 0; font-size: 28px; }
+  #loading p { margin: 0; font-size: 15px; color: #56616a; max-width: 32em; line-height: 1.7; }
+  #track { width: min(320px, 80vw); height: 8px; border-radius: 4px; background: #cfd6d9; overflow: hidden; }
+  #bar { width: 0; height: 100%; background: #ff4b2b; transition: width .2s; }
+</style>
+</head>
+<body>
+<canvas id="app" tabindex="-1"></canvas>
+<div id="loading">
+  <h1>滑板貼紙工房</h1>
+  <div id="track"><div id="bar"></div></div>
+  <p id="note">載入中，第一次開啟需要下載一些檔案</p>
+</div>
+<script src="Build/68d74fc9a096a95714259a61f12e8d62.loader.js"></script>
+<script>
+  const canvas = document.getElementById('app'), note = document.getElementById('note');
+  // While someone types in a field, keys belong to that field and must not reach Unity.
+  for (const type of ['keydown', 'keyup', 'keypress'])
+    window.addEventListener(type, e => {
+      if (!window.studioTyping) return;
+      e.stopImmediatePropagation();
+      if (type === 'keydown') window.studioTyping(e);
+    }, true);
+  // The studio uses these shortcuts, so the browser must not save the page or add a bookmark.
+  window.addEventListener('keydown', e => {
+    if ((e.ctrlKey || e.metaKey) && ['s', 'd'].includes(e.key.toLowerCase())) e.preventDefault();
+  }, true);
+  canvas.addEventListener('contextmenu', e => e.preventDefault());
+  canvas.addEventListener('wheel', e => e.preventDefault(), { passive: false });
+
+  const fail = () => {
+    document.getElementById('track').style.display = 'none';
+    note.textContent = '無法開啟。請用電腦上最新版的 Chrome、Edge、Firefox 或 Safari，再重新整理一次。';
+  };
+  if (matchMedia('(pointer: coarse) and (max-width: 900px)').matches) note.textContent = '載入中。這個工具是為電腦螢幕設計的，用電腦開啟會比較好操作。';
+  createUnityInstance(canvas, {
+    dataUrl: 'Build/022581b5adc456419d9f6311326980db.data.unityweb',
+    frameworkUrl: 'Build/489bec66465f8ceb5b413bf7eacd7d7b.framework.js.unityweb',
+    codeUrl: 'Build/4ec314b1061f52fddd7a1250508d9d7c.wasm.unityweb',
+    streamingAssetsUrl: 'StreamingAssets',
+    companyName: "SkateStudio",
+    productName: "滑板貼紙工房",
+    productVersion: "0.1.0",
+    showBanner: (message, type) => { if (type === 'error') fail(); console.warn(message); },
+  }, p => { document.getElementById('bar').style.width = p * 100 + '%'; })
+    .then(() => { document.getElementById('loading').remove(); canvas.focus(); })
+    .catch(error => { console.error(error); fail(); });
+</script>
+</body>
+</html>
