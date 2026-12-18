@@ -13,6 +13,16 @@
   #rotate { display: none; position: fixed; inset: 0; z-index: 9; flex-direction: column; align-items: center; justify-content: center; gap: 20px; padding: 24px; text-align: center; background: #b9bdc1; color: #000; font-size: 20px; font-weight: bold; }
   #rotate div { width: 110px; height: 60px; border: 5px solid #000; border-radius: 12px; }
   @media (orientation: portrait) { html.phone #rotate { display: flex; } }
+  #print { display: none; }
+  /* On paper: only the picture from StudioPrint, as large as the sheet allows and in the middle. */
+  @page { size: portrait; margin: 0; }
+  @media print {
+    html, body, html.phone, html.phone body { position: static; width: 100%; height: 100%; background: #fff; }
+    #app { position: fixed; visibility: hidden; }
+    html.phone #rotate, #loading { display: none; }
+    #print { display: block; height: 100%; }
+    #print img { display: block; width: 100%; height: 100%; object-fit: contain; }
+  }
   #loading { position: fixed; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 18px; padding: 24px; text-align: center; background: #e9edee; }
   #loading h1 { margin: 0; font-size: 28px; }
   #loading p { margin: 0; font-size: 15px; color: #56616a; max-width: 32em; line-height: 1.7; }
@@ -28,7 +38,8 @@
   <p id="note">載入中，第一次開啟需要下載一些檔案</p>
 </div>
 <div id="rotate"><div></div>請把手機轉成橫的</div>
-<script src="Build/9ed463b0b36f05b88fea72da292fdf0a.loader.js"></script>
+<div id="print"></div>
+<script src="Build/a29a44f5b8a5829cd4e5e6f32762ec74.loader.js"></script>
 <script>
   const canvas = document.getElementById('app'), note = document.getElementById('note');
   // Phones get their own layout (StudioApp.UsePhoneLayout). Tablets have room for the normal one.
@@ -41,9 +52,9 @@
       e.stopImmediatePropagation();
       if (type === 'keydown') window.studioTyping(e);
     }, true);
-  // The studio uses these shortcuts, so the browser must not save the page or add a bookmark.
+  // The studio uses these shortcuts, so the browser must not save or print the page or add a bookmark.
   window.addEventListener('keydown', e => {
-    if ((e.ctrlKey || e.metaKey) && ['s', 'd'].includes(e.key.toLowerCase())) e.preventDefault();
+    if ((e.ctrlKey || e.metaKey) && ['s', 'd', 'p'].includes(e.key.toLowerCase())) e.preventDefault();
   }, true);
   canvas.addEventListener('contextmenu', e => e.preventDefault());
   canvas.addEventListener('wheel', e => e.preventDefault(), { passive: false });
@@ -62,9 +73,9 @@
   };
   createUnityInstance(canvas, {
     devicePixelRatio: window.studioPhone ? Math.min(devicePixelRatio, 2) : devicePixelRatio, // sharp enough, and lighter on the battery
-    dataUrl: 'Build/e35ac72fff4f15f86262a99d16c80388.data.unityweb',
-    frameworkUrl: 'Build/2a263f33df99c03b8477d31a9edff639.framework.js.unityweb',
-    codeUrl: 'Build/1fc93aa53bfc621167fe3c4fdac585da.wasm.unityweb',
+    dataUrl: 'Build/16a99fbbd5057a1758f85552b4342ff7.data.unityweb',
+    frameworkUrl: 'Build/ccdd45288b3e134d31fef99783cbff64.framework.js.unityweb',
+    codeUrl: 'Build/614e993afa94cfe73d198fc68b07a755.wasm.unityweb',
     streamingAssetsUrl: 'StreamingAssets',
     companyName: "SkateStudio",
     productName: "狂板 RIOT DECK",
