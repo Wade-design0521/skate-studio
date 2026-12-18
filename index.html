@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>滑板貼紙工房</title>
+<title>狂板 RIOT DECK</title>
 <meta name="description" content="在瀏覽器裡設計自己的滑板貼紙，並用 3D 滑板即時預覽。">
 <style>
   html, body { margin: 0; height: 100%; overflow: hidden; background: #e9edee; color: #1d2226; font-family: "Noto Sans TC", "Microsoft JhengHei", "PingFang TC", sans-serif; }
@@ -18,11 +18,11 @@
 <body>
 <canvas id="app" tabindex="-1"></canvas>
 <div id="loading">
-  <h1>滑板貼紙工房</h1>
+  <h1>狂板 RIOT DECK</h1>
   <div id="track"><div id="bar"></div></div>
   <p id="note">載入中，第一次開啟需要下載一些檔案</p>
 </div>
-<script src="Build/1ad0a2d671eb402c38860e4eb33d2233.loader.js"></script>
+<script src="Build/81fd13dc2bd935d48bf89f82ec7c71c6.loader.js"></script>
 <script>
   const canvas = document.getElementById('app'), note = document.getElementById('note');
   // While someone types in a field, keys belong to that field and must not reach Unity.
@@ -45,12 +45,12 @@
   };
   if (matchMedia('(pointer: coarse) and (max-width: 900px)').matches) note.textContent = '載入中。這個工具是為電腦螢幕設計的，用電腦開啟會比較好操作。';
   createUnityInstance(canvas, {
-    dataUrl: 'Build/6331ca5eda544b9c2bbf126cab2fb999.data.unityweb',
+    dataUrl: 'Build/3485a0fb062607e05c9409dd7d1ed355.data.unityweb',
     frameworkUrl: 'Build/f02418652e8b3071bd4fc4a4ee72679a.framework.js.unityweb',
-    codeUrl: 'Build/f1e6a585ae34da9d9b3d8cf3d84e9e90.wasm.unityweb',
+    codeUrl: 'Build/0a9a02ac5f5b23bd1a0d021c6966c2d2.wasm.unityweb',
     streamingAssetsUrl: 'StreamingAssets',
     companyName: "SkateStudio",
-    productName: "滑板貼紙工房",
+    productName: "狂板 RIOT DECK",
     productVersion: "0.1.0",
     showBanner: (message, type) => { if (type === 'error') fail(); console.warn(message); },
   }, p => { document.getElementById('bar').style.width = p * 100 + '%'; })
